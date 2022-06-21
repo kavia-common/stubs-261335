@@ -430,21 +430,21 @@ tvError_t tvwriteCRIdataBySource(tvColorTemp_t colorTemp, tvDataColor_t wbDefaul
 
 mfrSerializedType_t getHdmiSd3Param(int colorTemp, int *index)
 {
-    mfrSerializedType_t type = mfrSERIALIZED_TYPE_SKY_PANEL_HDMI_WB_DATA_NORMAL;
+    mfrSerializedType_t type = mfrSERIALIZED_TYPE_MANUFACTURER;
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return type;
 }
 
 mfrSerializedType_t getTVSd3Param(int colorTemp, int *index)
 {
-    mfrSerializedType_t type = mfrSERIALIZED_TYPE_SKY_PANEL_TV_WB_DATA_NORMAL;
+    mfrSerializedType_t type = mfrSERIALIZED_TYPE_MANUFACTURER;
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return type;
 }
 
 mfrSerializedType_t getAVSd3Param(int colorTemp, int *index)
 {
-    mfrSerializedType_t type = mfrSERIALIZED_TYPE_SKY_PANEL_AV_WB_DATA_NORMAL;
+    mfrSerializedType_t type = mfrSERIALIZED_TYPE_MANUFACTURER;
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return type;
 }
@@ -452,7 +452,7 @@ mfrSerializedType_t getAVSd3Param(int colorTemp, int *index)
 
 mfrSerializedType_t getSD3ParamType(int source,int colorTemp, int *index)
 {
-    mfrSerializedType_t retType = mfrSERIALIZED_TYPE_SKY_PANEL_HDMI_WB_DATA_NORMAL;
+    mfrSerializedType_t retType = mfrSERIALIZED_TYPE_MANUFACTURER;
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return retType;
 }
@@ -484,7 +484,7 @@ tvError_t getWBctrl(char *inputSrc, char *colortemp, char *color, char *ctrl, in
 
 mfrSerializedType_t getParamType(int i)
 {
-    mfrSerializedType_t type=mfrSERIALIZED_TYPE_SKY_PANEL_HDMI_WB_DATA_NORMAL;
+    mfrSerializedType_t type=mfrSERIALIZED_TYPE_MANUFACTURER;
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return type;
 }
