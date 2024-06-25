@@ -21,30 +21,31 @@
 #include <string.h>
 #include "tvSettings.h"
 #include "mfrMgr.h"
+#include <vector>
+#include <string>
 
-
-tvError_t tvInit() {
-
+tvError_t TvInit()
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t tvTerm() {
-
+tvError_t TvTerm()
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
 /* Function to get Picture Mode from driver */
-tvError_t GetTVPictureMode(tvPictureMode_t *pictureMode) {
-
+tvError_t GetTVPictureMode(char *pictureMode)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
 /* Function to set Picture Mode to driver */
-tvError_t SetTVPictureMode(tvPictureMode_t pictureMode) {
-
+tvError_t SetTVPictureMode(const char * pictureMode)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
@@ -100,38 +101,38 @@ tvError_t GetContrast(int *contrast) {
 	return tvERROR_NONE;
 }
 
-tvError_t SetSharpness(int sharpness) {
-
+tvError_t SetSharpness(int sharpness)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t GetSharpness(int *sharpness) {
-
+tvError_t GetSharpness(int *sharpness)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t SetSaturation(int saturation) {
-
+tvError_t SetSaturation(int saturation)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t GetSaturation(int *saturation) {
-
+tvError_t GetSaturation(int *saturation)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t SetHue(int hue) {
-
+tvError_t SetHue(int hue)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t GetHue(int *hue) {
-
+tvError_t GetHue(int *hue)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
@@ -142,30 +143,32 @@ tvError_t SetColorTemperature(tvColorTemp_t colorTemp) {
 	return tvERROR_NONE;
 }
 
-tvError_t GetColorTemperature(tvColorTemp_t *colorTemp) {
-
+tvError_t GetColorTemperature(tvColorTemp_t *colorTemp)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t GetAspectRatio(tvDisplayMode_t *dispMode) {
-
+tvError_t GetAspectRatio(tvDisplayMode_t *dispMode)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return  tvERROR_NONE;
 }
 
-tvError_t SetAspectRatio(tvDisplayMode_t dispMode) {
-
+tvError_t SetAspectRatio(tvDisplayMode_t dispMode)
+{
 	printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 	return tvERROR_NONE;
 }
 
-tvError_t SetRGBPattern(int r,int g, int b) {
+tvError_t SetRGBPattern(int r,int g, int b)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t GetRGBPattern(int *r,int *g,int *b) {
+tvError_t GetRGBPattern(int *r,int *g,int *b)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
@@ -262,6 +265,7 @@ tvError_t GetTVSupportedPictureModes(pic_modes_t *pictureModes[],unsigned short 
 
 static tvPictureMode_t getPicModeEnum(const char * pictureMode)
 {
+    const tvPictureMode_t tvPictureMode_MAX=0xFF;
     tvPictureMode_t retValue = tvPictureMode_MAX;
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return retValue;
@@ -272,12 +276,12 @@ tvError_t GetTVSupportedDVModes(pic_modes_t *dvModes[],unsigned short *count) {
     return tvERROR_NONE;
 }
 
-tvError_t GetTVDolbyVisionMode(char *dolbyMode) {
+tvError_t GetTVDolbyVisionMode(tvDolbyMode_t *dolbyMode) {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SetTVDolbyVisionMode(const char * dolbyMode) {
+tvError_t SetTVDolbyVisionMode(tvDolbyMode_t dolbyMode) {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
@@ -311,74 +315,74 @@ int sourceIdFromOffset(int offset)
     return sourceId;
 }
 
-tvError_t SetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int rgain,int sourceOffset, int saveOnly)
+tvError_t SetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int rgain,tvColorTempSourceOffset_t sourceId, int saveOnly)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t GetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int* rgain,int sourceOffset)
+tvError_t GetColorTemp_Rgain_onSource(tvColorTemp_t colorTemp, int* rgain,tvColorTempSourceOffset_t sourceId)
 {
 
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int ggain,int sourceOffset, int saveOnly)
+tvError_t SetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int ggain,tvColorTempSourceOffset_t sourceId, int saveOnly)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t GetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int* ggain,int sourceOffset)
+tvError_t GetColorTemp_Ggain_onSource(tvColorTemp_t colorTemp, int* ggain,tvColorTempSourceOffset_t sourceId)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int bgain,int sourceOffset, int saveOnly)
+tvError_t SetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int bgain,tvColorTempSourceOffset_t sourceId, int saveOnly)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t GetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int* bgain,int sourceOffset)
+tvError_t GetColorTemp_Bgain_onSource(tvColorTemp_t colorTemp, int* bgain,tvColorTempSourceOffset_t sourceId)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int rpostoffset,int sourceOffset, int saveOnly)
+tvError_t SetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int rpostoffset,tvColorTempSourceOffset_t sourceId, int saveOnly)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t GetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int* rpostoffset,int sourceOffset)
+tvError_t GetColorTemp_R_post_offset_onSource(tvColorTemp_t colorTemp, int* rpostoffset,tvColorTempSourceOffset_t sourceId)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int gpostoffset,int sourceOffset, int saveOnly)
+tvError_t SetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int gpostoffset,tvColorTempSourceOffset_t sourceId, int saveOnly)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t GetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int* gpostoffset,int sourceOffset)
+tvError_t GetColorTemp_G_post_offset_onSource(tvColorTemp_t colorTemp, int* gpostoffset,tvColorTempSourceOffset_t sourceId)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int bpostoffset,int sourceOffset, int saveOnly)
+tvError_t SetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int bpostoffset,tvColorTempSourceOffset_t sourceId, int saveOnly)
 {
    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
    return tvERROR_NONE;
 }
 
-tvError_t GetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int* bpostoffset,int sourceOffset)
+tvError_t GetColorTemp_B_post_offset_onSource(tvColorTemp_t colorTemp, int* bpostoffset,tvColorTempSourceOffset_t sourceId)
 {
    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
    return tvERROR_NONE;
@@ -515,7 +519,7 @@ tvError_t enableWBmode(bool value)
     return tvERROR_NONE;
 }
 
-tvError_t GetTVSupportedDimmingModes(char **dimmingModes,unsigned short *count) {
+tvError_t GetTVSupportedDimmingModes(tvDimmingMode_t *dimmingModes[],unsigned short *numDimmingModes) {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
@@ -646,18 +650,6 @@ tvError_t GetCurrentComponentLuma(tvDataComponentColor_t blLumaColor, int *luma)
    return tvERROR_NONE;
 }
 
-tvError_t SetSDRHDRBacklight(bl_para_t bl_para)
-{
-    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
-    return tvERROR_NONE;
-}
-
-tvError_t GetSDRHDRBacklight(bl_para_t *bl_para)
-{
-    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
-    return tvERROR_NONE;
-}
-
 bool isCurrentHDRTypeIsSDR()
 {
     bool ret=true;
@@ -700,57 +692,68 @@ void GetDefaultPanelID(char *panelID)
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 }
 
-tvError_t SaveBrightness(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveBrightness(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveContrast(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveContrast(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveSharpness(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveSharpness(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveSaturation(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveSaturation(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveHue(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveHue(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveColorTemperature(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveColorTemperature(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,tvColorTemp_t value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveBacklight(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveBacklight(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveDynamicBacklight(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveDynamicBacklight(int sourceInput, int pq_mode,int hdr_type,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveDisplayMode(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveDisplayMode(int sourceInput, int pq_mode,int hdr_type,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveDolbyMode(int sourceInput, int pq_mode,int hdr_type,int value) {
+tvError_t SaveDolbyMode(int sourceInput, int pq_mode,int hdr_type,int value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t SaveCMS(int sourceInput, int pq_mode,int hdr_type,int tunnel_type,int color_type,int value) {
+tvError_t SaveCMS(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,tvComponentType_t component_type,tvDataComponentColor_t color_type,int cms_value)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
@@ -780,33 +783,39 @@ void GetAllSupportedPicModeIndex(int pic_mode_index[])
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 }
 
-tvError_t ResetComponentLuma(int color,int defaultValue) {
+tvError_t ResetComponentLuma(int color,int defaultValue)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t ResetComponentSaturation(int color,int defaultValue) {
+tvError_t ResetComponentSaturation(int color,int defaultValue)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t ResetComponentHue(int color,int defaultValue) {
+tvError_t ResetComponentHue(int color,int defaultValue)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-int GetCMSDefault(tvCMS_tunel_t color_tunel_type) {
+int GetCMSDefault(tvComponentType_t component_type)
+{
     int default_val = 0;
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return default_val;
 }
 
-int GetCurrentPQIndex() {
+int GetCurrentPQIndex()
+{
      printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
      return 0;
 }
 
-void UpdateCurrentDimmingMode(char *mode) {
+void UpdateCurrentDimmingMode(char *mode)
+{
      printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
 }
 
@@ -845,7 +854,7 @@ int GetCustomPQModeIndex()
    return loopcount;
 }
 
-tvError_t SetCMSState(tvCMS_tunel_t tunelType,tvcomponent_color_type_t colorType,tvcomponent_state_t componentState)
+tvError_t SetCMSState(bool enableCMSState)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
@@ -883,30 +892,20 @@ tvError_t SaveColorTemperatureUser(int rgbType, int value)
     return tvERROR_NONE;
 }
 
-tvError_t SetColorTemperatureUser(int rgbType, int value)
-{
-     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
-    return tvERROR_NONE;
-}
-
 int GetDriverEquivalentBLForCurrentFmt(int backlight)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return 0;
 }
 
-tvError_t SetBacklightInfo(tvBacklightInfo_t backlightDefaults)
+tvError_t GetTVSupportedHLGModes(pic_modes_t *hlgModes[],unsigned short *count)
 {
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
 
-tvError_t GetTVSupportedHLGModes(pic_modes_t *hlgModes[],unsigned short *count) {
-    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
-    return tvERROR_NONE;
-}
-
-tvError_t GetTVSupportedHDR10Modes(pic_modes_t *hdr10Modes[],unsigned short *count) {
+tvError_t GetTVSupportedHDR10Modes(pic_modes_t *hdr10Modes[],unsigned short *count)
+{
     printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
     return tvERROR_NONE;
 }
@@ -933,5 +932,301 @@ tvError_t SetBacklightFade(int from,int to,int duration)
     return tvERROR_NONE;
 }
 
+tvError_t RegisterVideoFormatChangeCB(tvVideoFormatCallbackData *cbData)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
 
+tvError_t RegisterVideoContentChangeCB(tvVideoContentCallbackData *cbData)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
 
+tvError_t RegisterVideoResolutionChangeCB(tvVideoResolutionCallbackData *cbData)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t RegisterVideoFrameRateChangeCB(tvVideoFrameRateCallbackData *cbData)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetTVSupportedVideoFormats(tvVideoFormatType_t *videoFormats[],unsigned short *numberOfFormats)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetCurrentVideoFormat(tvVideoFormatType_t *videoFormat)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetCurrentVideoResolution(tvResolutionParam_t *res)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetCurrentVideoFrameRate(tvVideoFrameRate_t *format)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetCurrentVideoSource(int *currentSource)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetTVSupportedVideoSources(tvVideoSrcType_t *videoSources[],unsigned short *numberOfSources)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetCurrentBacklightFade(int *from,int *to,int *current)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetTVDimmingMode(char *dimmingMode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveTVDimmingMode(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,tvDimmingMode_t dimmingMode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SetLocalDimmingLevel(ldimStateLevel_t ldimStateLevel)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetLocalDimmingLevel(ldimStateLevel_t *ldimStateLevel)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveLocalDimmingLevel(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,ldimStateLevel_t ldimStateLevel)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveAspectRatio(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,tvDisplayMode_t value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SetLowLatencyState( int lowLatencyIndex )
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetLowLatencyState(int *lowlatencystate)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SetDynamicGamma(double tvGammaValue)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetDynamicGamma(double *tvGammaValue)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetTVSupportedDolbyVisionModes(tvDolbyMode_t *dvModes[],unsigned short *count)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveTVDolbyVisionMode(tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,tvDolbyMode_t value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveSourcePictureMode(tvVideoSrcType_t videoSrcType, tvVideoFormatType_t videoFormatType, int pictureMode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t EnableWBCalibrationMode(bool value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetCurrentWBCalibrationMode(bool *value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SetGammaTable(unsigned short *pData_R, unsigned short *pData_G, unsigned short *pData_B, unsigned short size)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetDefaultGammaTable(tvColorTemp_t colortemp, unsigned short *pData_R, unsigned short *pData_G, unsigned short *pData_B, unsigned short size)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetGammaTable(unsigned short *pData_R, unsigned short *pData_G, unsigned short *pData_B, unsigned short size)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveGammaTable(tvColorTemp_t colortemp, unsigned short *pData_R, unsigned short *pData_G, unsigned short *pData_B, unsigned short size)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SetDvTmaxValue(int value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetDvTmaxValue(int *value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveDvTmaxValue(ldimStateLevel_t state, int value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetDefaultPQParams(int pqIndex,tvVideoSrcType_t videoSrcType,tvVideoFormatType_t videoFormatType, tvPQParameterIndex_t pqParamIndex, int *value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetCMSState(bool *enableCMSState)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetPQParams(int pqIndex,tvVideoSrcType_t videoSrcType,tvVideoFormatType_t videoFormatType, tvPQParameterIndex_t pqParamIndex, int *value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+int GetMaxGainValue()
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t EnableGammaMode(int mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SetGammaPattern(int is_10_bit, int R_Value, int G_Value, int B_Value)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+void GetTVGammaTarget(tvColorTemp_t colorTemp,double *x, double *y)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+}
+
+tvError_t SetGammaPatternMode(bool mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t GetOpenCircuitStatus(int *status)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t EnableLDIMPixelCompensation(bool mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t EnableLDIM(bool mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t StartLDIMSequenceTest(int mode, int delay)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SetBacklightTestMode(tvBacklightTestMode_t mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t EnableWhiteBalance(bool mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t EnableDynamicContrast(bool mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t EnableLocalContrast(bool mode)
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
+
+tvError_t SaveLowLatencyState( tvVideoSrcType_t videoSrcType, int pq_mode,tvVideoFormatType_t videoFormatType,int value )
+{
+    printf("%s:%d Stubbed\n", __FUNCTION__, __LINE__);
+    return tvERROR_NONE;
+}
